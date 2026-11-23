@@ -1,31 +1,21 @@
-package term_project;
+package jdbc;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
-import java.sql.SQLException;
 import java.sql.Statement;
 
-public class data_insertion_jdbc {
-	public main(String[] args) {
+public class DataInsertion {
+	
+	public static void main(String[] args) {
+		
 		Connection conn;
 		try {
-			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/target", "root", "");
-			System.out.println("Connection Success");			
+			// 1. Driver loading and DB connection
+			conn =
+			DriverManager.getConnection("jdbc:mysql://localhost:3306/target", "root", "");
+			System.out.println("Connection Success");
 			
-			insertData(conn);
-			
-			
-			conn.close();
-		} catch (Exception e) {
-			System.out.println(e);
-		}
-	}
-	
-	
-	
-	private static void insertData(Connection conn) {
-		try {
+			// 2. Write SQL queries
 			String deptTable = "INSERT INTO `Department` (`deptID`, `deptName`) VALUES "
 					+ "(1,  'Grocery'), "
 					+ "(2,  'Technology'), "
@@ -57,23 +47,6 @@ public class data_insertion_jdbc {
 					+ "(9,  'Lakeshore Beverages',      'Detroit',       'MI'), "
 					+ "(10, 'Comfort Wear Brands',      'Atlanta',       'GA'); ";
 			
-			String stockTable = "INSERT INTO `Stock` (`stockID`, `qty`, `deptID`, `vendorID`, `locID`) VALUES "
-					+ "(1,  '250', 1, 1,  1), "
-					+ "(2,  '180', 1, 2,  2), "
-					+ "(3,  '320', 1, 7,  3), "
-					+ "(4,  '210', 1, 9,  4), "
-					+ "(5,  '140', 1, 1,  5), "
-					+ "(6,  '45',  2, 3,  1), "
-					+ "(7,  '30',  2, 4,  2), "
-					+ "(8,  '60',  2, 8,  6), "
-					+ "(9,  '25',  2, 3,  7), "
-					+ "(10, '75',  2, 4,  8), "
-					+ "(11, '120', 3, 5,  1), "
-					+ "(12, '95',  3, 6,  9), "
-					+ "(13, '150', 3, 10, 10), "
-					+ "(14, '80',  3, 5,  4), "
-					+ "(15, '110', 3, 6,  5); ";
-			
 			String customersTable = "INSERT INTO `Customers` (`custID`, `firstName`, `lastName`, `streetAddress`, `city`, `state`, `zipCode`, `phoneNum`) VALUES "
 					+ "(1,  'Emily',   'Johnson',   '412 Maple St',      'Naperville',  'IL', '60540', '630-555-0101'), "
 					+ "(2,  'Michael', 'Rodriguez', '88 Oak Ave',        'Aurora',      'IL', '60505', '630-555-0102'), "
@@ -102,58 +75,132 @@ public class data_insertion_jdbc {
 					+ "(11, 52.30,   'Visa',        '4222222222222222', '2026-10-06', 'In-Store', 9), "
 					+ "(12, 19.75,   NULL,          NULL,               '2026-10-10', 'In-Store', 10);";
 			
-			String orderDetailsTable = "INSERT INTO `OrderDetails` (`orderNum`, `stockID`, `locID`, `qty`) VALUES "
-					+ "(1,  1,  1,  3), "
-					+ "(1,  3,  3,  2), "
-					+ "(2,  11, 1,  2), "
-					+ "(3,  2,  2,  4), "
-					+ "(4,  6,  1,  1), "
-					+ "(5,  12, 9,  3), "
-					+ "(6,  4,  4,  2), "
-					+ "(7,  7,  2,  1), "
-					+ "(7,  13, 10, 2), "
-					+ "(8,  14, 4,  1), "
-					+ "(9,  5,  5,  5), "
-					+ "(10, 8,  6,  1), "
-					+ "(10, 9,  7,  1), "
-					+ "(11, 15, 5,  2), "
-					+ "(12, 1,  1,  4); ";
+			String groceryTable = "INSERT INTO `Grocery` (`itemNum`, `itemName`, `deptID`, `expirationDate`, `price`) VALUES "
+					+ "(1001, 'Whole Milk 1 Gallon',     1, '2026-11-25', 3.89), "
+					+ "(1002, 'Large Eggs 12ct',         1, '2026-12-05', 3.49), "
+					+ "(1003, 'Sourdough Bread Loaf',    1, '2026-11-22', 4.29), "
+					+ "(1004, 'Honeycrisp Apples 3lb',   1, '2026-12-01', 5.99), "
+					+ "(1005, 'Orange Juice 52oz',       1, '2026-12-15', 4.79), "
+					+ "(1006, 'Cheddar Cheese Block',    1, '2027-01-10', 3.99), "
+					+ "(1007, 'Baby Spinach 10oz',       1, '2026-11-24', 3.29), "
+					+ "(1008, 'Bottled Water 24pk',      1, '2027-08-30', 4.99), "
+					+ "(1009, 'Chocolate Chip Cookies',  1, '2027-02-14', 3.59), "
+					+ "(1010, 'Frozen Pizza Pepperoni',  1, '2027-03-20', 6.49); ";
 			
-			String groceryTable = "INSERT INTO `Grocery` (`itemNum`, `itemName`, `deptID`, `stockID`, `expirationDate`, `price`) VALUES "
-					+ "(1001, 'Whole Milk 1 Gallon',     1, 2, '2026-11-25', 3.89), "
-					+ "(1002, 'Large Eggs 12ct',         1, 2, '2026-12-05', 3.49), "
-					+ "(1003, 'Sourdough Bread Loaf',    1, 3, '2026-11-22', 4.29), "
-					+ "(1004, 'Honeycrisp Apples 3lb',   1, 1, '2026-12-01', 5.99), "
-					+ "(1005, 'Orange Juice 52oz',       1, 4, '2026-12-15', 4.79), "
-					+ "(1006, 'Cheddar Cheese Block',    1, 2, '2027-01-10', 3.99), "
-					+ "(1007, 'Baby Spinach 10oz',       1, 1, '2026-11-24', 3.29), "
-					+ "(1008, 'Bottled Water 24pk',      1, 4, '2027-08-30', 4.99), "
-					+ "(1009, 'Chocolate Chip Cookies',  1, 3, '2027-02-14', 3.59), "
-					+ "(1010, 'Frozen Pizza Pepperoni',  1, 5, '2027-03-20', 6.49); ";
+			String technologyTable = "INSERT INTO `Technology` (`itemNum`, `itemName`, `deptID`, `price`) VALUES "
+					+ "(2001, 'Wireless Earbuds', 2, 79.99),"
+					+ "(2002, '55\" 4K Smart TV', 2, 399.99),"
+					+ "(2003, 'Bluetooth Speaker',  2, 49.99),"
+					+ "(2004, 'Laptop 15.6\" 8GB', 2, 649.00),"
+					+ "(2005, 'Tablet 10\" 64GB', 2, 249.99),"
+					+ "(2006, 'USB-C Charging Cable 6ft', 2, 14.99),"
+					+ "(2007, 'Gaming Headset', 2, 59.99),"
+					+ "(2008, 'Smart Watch', 2, 199.99),"
+					+ "(2009, 'Wireless Mouse', 2, 24.99),"
+					+ "(2010, 'Portable Power Bank 10000mAh', 2, 29.99);";
 			
-			String technologyTable = "INSERT INTO `Technology` (`itemNum`, `itemName`, `deptID`, `stockID`, `price`) VALUES "
-					+ "(2001, 'Wireless Earbuds', 2, 6, 79.99),"
-					+ "(2002, '55\" 4K Smart TV', 2, 7, 399.99),"
-					+ "(2003, 'Bluetooth Speaker',  2, 6, 49.99),"
-					+ "(2004, 'Laptop 15.6\" 8GB', 2, 8, 649.00),"
-					+ "(2005, 'Tablet 10\" 64GB', 2, 8, 249.99),"
-					+ "(2006, 'USB-C Charging Cable 6ft', 2, 9, 14.99),"
-					+ "(2007, 'Gaming Headset', 2, 10, 59.99),"
-					+ "(2008, 'Smart Watch', 2, 9, 199.99),"
-					+ "(2009, 'Wireless Mouse', 2, 10, 24.99),"
-					+ "(2010, 'Portable Power Bank 10000mAh', 2, 7, 29.99);";
+			String clothingTable = "INSERT INTO `Clothing` (`itemNum`, `itemName`, `deptID`, `size`, `price`) VALUES "
+					+ "(3001, 'Men''s Crew Neck T-Shirt',   3, 'M',  14.99), "
+					+ "(3002, 'Women''s Skinny Jeans',      3, 'S',  34.99), "
+					+ "(3003, 'Men''s Hooded Sweatshirt',   3, 'L',  39.99), "
+					+ "(3004, 'Women''s Yoga Leggings',     3, 'XS', 29.99), "
+					+ "(3005, 'Kids'' Rain Jacket',         3, 'S',  44.99), "
+					+ "(3006, 'Men''s Denim Jacket',        3, 'XL', 59.99), "
+					+ "(3007, 'Women''s Cardigan',          3, 'M',  36.99), "
+					+ "(3008, 'Men''s Athletic Shorts',     3, 'L',  22.99), "
+					+ "(3009, 'Women''s Button-Up Blouse',  3, 'M',  27.99), "
+					+ "(3010, 'Unisex Fleece Pullover',     3, 'XL', 42.99);";
 			
-			String clothingTable = "INSERT INTO `Clothing` (`itemNum`, `itemName`, `deptID`, `stockID`, `size`) VALUES "
-					+ "(3001, 'Men''s Crew Neck T-Shirt', 3, 11, 'M'),"
-					+ "(3002, 'Women''s Skinny Jeans', 3, 12, 'S'),"
-					+ "(3003, 'Men''s Hooded Sweatshirt', 3, 13, 'L'),"
-					+ "(3004, 'Women''s Yoga Leggings', 3, 14, 'XS'),"
-					+ "(3005, 'Kids'' Rain Jacket', 3, 15, 'S'),"
-					+ "(3006, 'Men''s Denim Jacket', 3, 12, 'XL'),"
-					+ "(3007, 'Women''s Cardigan', 3, 11, 'M'),"
-					+ "(3008, 'Men''s Athletic Shorts', 3, 13, 'L'),"
-					+ "(3009, 'Women''s Button-Up Blouse', 3, 14, 'M'),"
-					+ "(3010, 'Unisex Fleece Pullover', 3, 15, 'XL');";
+			String stockTable = "INSERT INTO `Stock` (`itemNum`, `qty`, `deptID`, `vendorID`, `locID`) VALUES "
+					+ "(1001, 250, 1, 2, 1), "
+					+ "(1001, 180, 1, 2, 2), "
+					+ "(1001, 200, 1, 2, 3), "
+					+ "(1001, 300, 1, 2, 6), "
+					+ "(1001, 160, 1, 2, 8), "
+					+ "(1002, 220, 1, 2, 1), "
+					+ "(1002, 190, 1, 2, 4), "
+					+ "(1002, 170, 1, 2, 5), "
+					+ "(1003, 320, 1, 7, 3), "
+					+ "(1003, 150, 1, 7, 1), "
+					+ "(1003, 140, 1, 7, 9), "
+					+ "(1004, 140, 1, 1, 5), "
+					+ "(1004, 110, 1, 1, 2), "
+					+ "(1004, 130, 1, 1, 7), "
+					+ "(1005, 210, 1, 9, 4), "
+					+ "(1005, 175, 1, 9, 6), "
+					+ "(1005, 120, 1, 9, 10), "
+					+ "(1006, 90, 1, 2, 2), "
+					+ "(1006, 85, 1, 2, 8), "
+					+ "(1007, 75, 1, 1, 1), "
+					+ "(1007, 60, 1, 1, 9), "
+					+ "(1008, 400, 1, 9, 4), "
+					+ "(1008, 350, 1, 9, 10), "
+					+ "(1008, 280, 1, 9, 3), "
+					+ "(1009, 130, 1, 7, 3), "
+					+ "(1009, 115, 1, 7, 7), "
+					+ "(1010, 95, 1, 1, 5), "
+					+ "(1010, 80, 1, 1, 6), "
+					+ "(2001, 45, 2, 3, 1), "
+					+ "(2001, 38, 2, 3, 5), "
+					+ "(2001, 52, 2, 3, 8), "
+					+ "(2002, 30, 2, 4, 2), "
+					+ "(2002, 22, 2, 4, 4), "
+					+ "(2003, 40, 2, 8, 6), "
+					+ "(2003, 35, 2, 8, 10), "
+					+ "(2004, 60, 2, 8, 6), "
+					+ "(2004, 28, 2, 8, 1), "
+					+ "(2004, 33, 2, 8, 7), "
+					+ "(2005, 42, 2, 3, 3), "
+					+ "(2005, 36, 2, 3, 9), "
+					+ "(2006, 200, 2, 4, 1), "
+					+ "(2006, 180, 2, 4, 2), "
+					+ "(2006, 150, 2, 4, 8), "
+					+ "(2007, 26, 2, 8, 4), "
+					+ "(2007, 31, 2, 8, 5), "
+					+ "(2008, 25, 2, 3, 7), "
+					+ "(2008, 18, 2, 3, 3), "
+					+ "(2009, 75, 2, 4, 8), "
+					+ "(2009, 64, 2, 4, 10), "
+					+ "(2010, 88, 2, 3, 9), "
+					+ "(2010, 70, 2, 3, 6), "
+					+ "(3001, 120, 3, 5, 1), "
+					+ "(3001, 100, 3, 5, 2), "
+					+ "(3001, 90, 3, 5, 9), "
+					+ "(3002, 95, 3, 6, 9), "
+					+ "(3002, 70, 3, 6, 5), "
+					+ "(3003, 150, 3, 10, 10), "
+					+ "(3003, 110, 3, 10, 4), "
+					+ "(3004, 80, 3, 5, 4), "
+					+ "(3004, 65, 3, 5, 7), "
+					+ "(3005, 60, 3, 10, 2), "
+					+ "(3005, 55, 3, 10, 10), "
+					+ "(3006, 110, 3, 6, 5), "
+					+ "(3006, 75, 3, 6, 3), "
+					+ "(3007, 85, 3, 5, 6), "
+					+ "(3007, 70, 3, 5, 1), "
+					+ "(3008, 120, 3, 10, 8), "
+					+ "(3008, 100, 3, 10, 9), "
+					+ "(3009, 90, 3, 5, 7), "
+					+ "(3009, 60, 3, 5, 2), "
+					+ "(3010, 140, 3, 10, 3), "
+					+ "(3010, 105, 3, 10, 5);";
+			
+			String orderDetailsTable = "INSERT INTO `OrderDetails` (`orderNum`, `itemNum`, `locID`, `orderQTY`) VALUES "
+					+ "(1,  1001, 1,  3), "
+					+ "(1,  1003, 3,  2), "
+					+ "(2,  3001, 1,  2), "
+					+ "(3,  1001, 2,  4), "
+					+ "(4,  2001, 1,  1), "
+					+ "(5,  3002, 9,  3), "
+					+ "(6,  1005, 4,  2), "
+					+ "(7,  2002, 2,  1), "
+					+ "(7,  3003, 10, 2), "
+					+ "(8,  3004, 4,  1), "
+					+ "(9,  1004, 5,  5), "
+					+ "(10, 2004, 6,  1), "
+					+ "(10, 2008, 7,  1), "
+					+ "(11, 3006, 5,  2), "
+					+ "(12, 1001, 1,  4);";
 			
 			
 			String redCardTable = "INSERT INTO `RedCard` (`custID`, `cardNumber`, `savings`) VALUES "
@@ -164,7 +211,7 @@ public class data_insertion_jdbc {
 					+ "(5, '7000100005', 130.15),"
 					+ "(6, '7000100006', 27.60),"
 					+ "(7, '7000100007', 64.30),"
-					+ "(8, '7000100008', 0.00),"
+					+ "(8, '7000100008', NULL),"
 					+ "(9, '7000100009', 19.99),"
 					+ "(10, '7000100010', 52.05);";
 			
@@ -182,49 +229,33 @@ public class data_insertion_jdbc {
 					+ "('E00011', 1, 'E00003', 0.10, 'Grace', 'Ortiz', '23 Fillmore Ave', 'Plainfield', 'IL', '60544', 24.00, NULL, 3, 'Stocker'),"
 					+ "('E00012', 2, 'E00003', 0.15, 'Jordan', 'Pierce', '710 Pierce Rd', 'Joliet', 'IL', '60435', 38.75, NULL, 3, 'Electronics Lead');";
 
+			// 3. Create the statement object to execute SQL queries
 			Statement stmt = conn.createStatement();
-			
+						
+						
+			// 4. Execute SQL queries using the execute (String sql) method
 			boolean deptTableResults = stmt.execute(deptTable);
 			boolean locationsTableResults = stmt.execute(locationsTable);
 			boolean vendorsTableResults = stmt.execute(vendorsTable);
-			boolean stockTableResults = stmt.execute(stockTable);
 			boolean customersTableResults = stmt.execute(customersTable);
 			boolean ordersTableResults = stmt.execute(ordersTable);
-			boolean orderDetailsTableResults = stmt.execute(orderDetailsTable);
 			boolean groceryTableResults = stmt.execute(groceryTable);
 			boolean technologyTableResults = stmt.execute(technologyTable);
 			boolean clothingTableResults = stmt.execute(clothingTable);
+			boolean stockTableResults = stmt.execute(stockTable);
+			boolean orderDetailsTableResults = stmt.execute(orderDetailsTable);
 			boolean redCardTableResults = stmt.execute(redCardTable);
 			boolean employeeTableResults = stmt.execute(employeeTable);
 			
-			
-			System.out.println("DB table insertion was successful");
-		}
-		catch(Exception e) {
+			System.out.println("Data insertion is successful :)");
+						
+			// 5. close
+			if (stmt != null)
+				stmt.close();
+			if (conn != null)
+				conn.close();
+		} catch(Exception e) {
 			System.out.println("Error: "+e);
-		}		
-	}
-		
-		
-	private static void printData(ResultSet results) {
-		System.out.println();
-		try {
-			ResultSetMetaData data = results.getMetaData();
-		
-			for(int i = 1; i <= data.getColumnCount(); i++) {
-				System.out.print(data.getColumnName(i) + "\t");
-			}
-			System.out.println();
-		
-			while(results.next()) {
-				for(int i = 1; i <= data.getColumnCount(); i++) {
-					System.out.print(results.getString(i) + "\t");
-				}
-				System.out.println();
-			}
-
-		}catch(Exception e) {
-			System.out.println("Error Printing : " + e);
 		}
 	}
 }
