@@ -12,7 +12,7 @@ public class TableCreation {
 		try {
 			// 1. Driver loading and DB connection
 			conn =
-			DriverManager.getConnection("jdbc:mysql://localhost:3306/target", "root", "SlayRay@23");
+			DriverManager.getConnection("jdbc:mysql://localhost:3306/target", "root", "");
 			System.out.println("Connection Success");
 			
 			// 2. Write SQL queries
@@ -55,23 +55,23 @@ public class TableCreation {
 					+ "vendorState VARCHAR(2) NOT NULL);";
 			
 			String stockTableCreation = "CREATE table Stock"
-					+ "(stockID INT PRIMARY KEY NOT NULL, "
-					+ "qty VARCHAR(45) NOT NULL, "
+					+ "(itemNum INT NOT NULL, "
+					+ "qty INT NOT NULL, "
 					+ "deptID INT NOT NULL, "
 					+ "vendorID INT NOT NULL, "
 					+ "locID INT NOT NULL, "
-					+ "Foreign key (deptID) references Department (deptID), "
-					+ "Foreign key (vendorID) references Vendors (vendorID), "
-					+ "Foreign key (locID) references Locations (locID));";
+					+ "PRIMARY KEY (itemNum, locID), "
+					+ "foreign key (deptID) references Department (deptID), "
+					+ "foreign key (vendorID) references Vendors (vendorID), "
+					+ "foreign key (locID) references Locations (locID));";
 			
 			String clothingTableCreation = "CREATE TABLE IF NOT EXISTS Clothing"
 					+ "(itemNum INT PRIMARY KEY NOT NULL AUTO_INCREMENT, "
 					+ "itemName VARCHAR(45) NOT NULL, "
 					+ "deptID INT NOT NULL, "
-					+ "stockID INT NOT NULL, "
 					+ "size VARCHAR(2) NOT NULL, "
-					+ "foreign key (deptID) references Department (deptID), "
-					+ "foreign key (stockID) references Stock (stockID));";
+					+ "price DECIMAL(9, 2) NOT NULL, "
+					+ "foreign key (deptID) references Department (deptID));";
 			
 			String empTableCreation = "CREATE TABLE IF NOT EXISTS Employee"
 					+ "(employeeID VARCHAR(6) PRIMARY KEY NOT NULL, "
@@ -97,20 +97,20 @@ public class TableCreation {
 					+ "(itemNum INT PRIMARY KEY NOT NULL AUTO_INCREMENT, "
 					+ "itemName VARCHAR(45) NOT NULL, "
 					+ "deptID INT NOT NULL, "
-					+ "stockID INT NOT NULL, "
 					+ "expirationDate DATE NOT NULL, "
 					+ "price DECIMAL(9,2) NOT NULL, "
-					+ "foreign key (deptID) references Department (deptID), "
-					+ "foreign key (stockID) references Stock (stockID));";
+					+ "foreign key (deptID) references Department (deptID));";
 			
 			String orderDetsTableCreation = "CREATE TABLE IF NOT EXISTS OrderDetails"
 					+ "(orderNum INT NOT NULL, "
-					+ "stockID INT NOT NULL, "
+					+ "itemNum INT NOT NULL, "
 					+ "locID INT NOT NULL, "
-					+ "qty INT NOT NULL, "
-					+ "foreign key (locID) references Locations (locID), "
+					+ "orderQTY INT NOT NULL, "
+					+ "CONSTRAINT `itemKey` "
+					+ "    FOREIGN KEY (`itemNum` , `locID`) "
+					+ "    REFERENCES `target`.`Stock` (`itemNum` , `locID`), "
 					+ "foreign key (orderNum) references Orders (orderNum), "
-					+ "foreign key (stockID) references Stock (stockID));";
+					+ "foreign key (locID) references Locations (locID));";
 			
 			String redCardTableCreation = "CREATE TABLE IF NOT EXISTS RedCard"
 					+ "(custID INT PRIMARY KEY NOT NULL AUTO_INCREMENT,"
@@ -122,10 +122,8 @@ public class TableCreation {
 					+ "(itemNum INT PRIMARY KEY NOT NULL AUTO_INCREMENT, "
 					+ "itemName VARCHAR(45) NOT NULL, "
 					+ "deptID INT NOT NULL, "
-					+ "stockID INT NOT NULL, "
 					+ "price DECIMAL(9,2) NOT NULL, "
-					+ "foreign key (deptID) references Department (deptID), "
-					+ "foreign key (stockID) references Stock (stockID));";
+					+ "foreign key (deptID) references Department (deptID));";
 			
 			// 3. Create the statement object to execute SQL queries
 			Statement stmt = conn.createStatement();
