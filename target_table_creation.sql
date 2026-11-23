@@ -134,7 +134,7 @@ CREATE TABLE IF NOT EXISTS `target`.`OrderDetails` (
   INDEX `locID_idx` (`locID` ASC) VISIBLE,
   CONSTRAINT `itemKey`
     FOREIGN KEY (`itemNum` , `locID`)
-    REFERENCES `target`.`Stock` (`itemNum` , `itemNum`)
+    REFERENCES `target`.`Stock` (`itemNum` , `locID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `orderNum`
